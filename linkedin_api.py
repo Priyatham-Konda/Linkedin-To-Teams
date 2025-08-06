@@ -41,6 +41,7 @@ def refresh_access_token():
         if response.status_code == 200:
             token_data = response.json()
             new_access_token = token_data.get("access_token")
+            print("Access token : " + new_access_token)
             # We could update LINKEDIN_ACCESS_TOKEN environment variable here
             # but that won't persist beyond the current process
             # Instead, return the token so it can be used directly

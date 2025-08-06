@@ -5,6 +5,11 @@ from post_storage import PostStorage
 from linkedin_api import fetch_linkedin_posts
 from teams_notification import send_teams_notification
 
+from dotenv import load_dotenv
+
+# Load environment variables from .env file
+load_dotenv()
+
 # Configure logging
 logging.basicConfig(level=logging.DEBUG, 
                    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
@@ -19,7 +24,7 @@ post_storage = PostStorage()
 
 @app.route('/')
 def index():
-    """Render the main status page"""
+    """Render the main status page"""   
     stored_posts = post_storage.get_all_posts()
     return render_template('index.html', post_count=len(stored_posts), posts=stored_posts)
 
